@@ -1,0 +1,8 @@
+{
+  "id": "login",
+  "title": "Login Lockdown",
+  "topic": "SQL injection",
+  "difficulty": "Warm-up",
+  "preserve": "Keep every exact credential working\u2014even apostrophes.",
+  "version": "1"
+}

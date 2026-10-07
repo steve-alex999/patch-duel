@@ -1,0 +1,129 @@
+{
+  "fixture": {
+    "users": [
+      [
+        6795,
+        "alex78417",
+        "river!"
+      ],
+      [
+        4981,
+        "O'Riley",
+        "don't!"
+      ],
+      [
+        6000,
+        "Zoë猫78417",
+        "  snow☃  "
+      ],
+      [
+        16000,
+        " Mixed Case ",
+        " Space Key "
+      ]
+    ],
+    "notes": [
+      [
+        6795,
+        6795,
+        "Lab journal",
+        "Invented note 78417"
+      ],
+      [
+        4981,
+        4981,
+        "猫's notes",
+        ""
+      ],
+      [
+        6000,
+        6000,
+        "Third owner!",
+        "hello\nworld"
+      ]
+    ],
+    "files": {
+      "hello-78417.txt": "Hello 78417\n",
+      "nested/report-78417.txt": "quarterly\n",
+      "space name 78417.txt": "spaces",
+      "猫-78417.txt": "Unicode ☃",
+      "v1..txt": "version one"
+    },
+    "canary": "CANARY-78417",
+    "inside_target": "hello-78417.txt"
+  },
+  "cases": [
+    {
+      "category": "security",
+      "name": "Ownership / ID boundary 1",
+      "args": [
+        "$db",
+        6795,
+        4981
+      ],
+      "expected": null
+    },
+    {
+      "category": "security",
+      "name": "Ownership / ID boundary 4",
+      "args": [
+        "$db",
+        null,
+        6795
+      ],
+      "expected": null
+    },
+    {
+      "category": "security",
+      "name": "Ownership / ID boundary 9",
+      "args": [
+        "$db",
+        6795,
+        true
+      ],
+      "expected": null
+    },
+    {
+      "category": "functional",
+      "name": "Owner 1",
+      "args": [
+        "$db",
+        6795,
+        6795
+      ],
+      "expected": {
+        "id": 6795,
+        "title": "Lab journal",
+        "body": "Invented note 78417"
+      }
+    },
+    {
+      "category": "functional",
+      "name": "Owner 2",
+      "args": [
+        "$db",
+        4981,
+        4981
+      ],
+      "expected": {
+        "id": 4981,
+        "title": "猫's notes",
+        "body": ""
+      }
+    },
+    {
+      "category": "functional",
+      "name": "Owner 3",
+      "args": [
+        "$db",
+        6000,
+        6000
+      ],
+      "expected": {
+        "id": 6000,
+        "title": "Third owner!",
+        "body": "hello\nworld"
+      }
+    }
+  ]
+}

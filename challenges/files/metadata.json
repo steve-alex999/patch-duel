@@ -1,0 +1,8 @@
+{
+  "id": "files",
+  "title": "File Fortress",
+  "topic": "Path traversal",
+  "difficulty": "Intermediate",
+  "preserve": "Allow nested documents. Keep the canary outside.",
+  "version": "1"
+}

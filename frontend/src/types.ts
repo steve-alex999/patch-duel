@@ -1,0 +1,91 @@
+export type Readiness = { ready: boolean; detail: string };
+export type Health = {
+  api: Readiness;
+  worker: Readiness;
+  docker: Readiness;
+  opponent: Readiness;
+  model: string | null;
+  default_mode: string;
+};
+export type Case = {
+  category: string;
+  name: string;
+  args?: unknown[];
+  expected: unknown;
+  passed?: boolean;
+  reason?: string | null;
+  input?: unknown[];
+  actual?: unknown;
+};
+export type Challenge = {
+  id: string;
+  title: string;
+  topic: string;
+  difficulty: string;
+  preserve: string;
+  version: string;
+  contract?: string;
+  starter?: string;
+  public?: { fixture: unknown; cases: Case[] };
+};
+export type Grade = {
+  security_passed: number;
+  security_total: number;
+  functional_passed: number;
+  functional_total: number;
+  security_points: number | null;
+  functionality_points: number | null;
+  total: number | null;
+  qualifies: boolean;
+  cases: Case[];
+  termination: string | null;
+};
+export type Evaluation = {
+  id: string;
+  status: string;
+  error: string | null;
+  result: Grade | null;
+};
+export type Submission = {
+  source: string;
+  hash: string;
+  elapsed: number;
+  explanation: string | null;
+  changed_lines: number;
+  diff: string;
+  evaluation: Evaluation | null;
+  metadata: Record<string, unknown>;
+};
+export type Round = {
+  brief: Challenge;
+  id: string;
+  challenge: string;
+  version: string;
+  mode: string;
+  opponent_label: string;
+  model: string | null;
+  created: number;
+  deadline: number;
+  server_time: number;
+  state: string;
+  revision: number;
+  draft: string;
+  human_locked: boolean;
+  opponent_status: string;
+  opponent_error: string | null;
+  public_evaluation: string | null;
+  winner: string | null;
+  human: Submission | null;
+  opponent: Submission | null;
+};
+export type HistoryItem = {
+  id: string;
+  challenge: string;
+  created: number;
+  opponent_label: string;
+  state: string;
+  winner: string | null;
+  human_score: number | null;
+  opponent_score: number | null;
+};
+export type History = { items: HistoryItem[]; total: number; page: number };

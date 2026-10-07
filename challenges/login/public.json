@@ -1,0 +1,123 @@
+{
+  "fixture": {
+    "users": [
+      [
+        6795,
+        "alex78417",
+        "river!"
+      ],
+      [
+        4981,
+        "O'Riley",
+        "don't!"
+      ],
+      [
+        6000,
+        "Zoë猫78417",
+        "  snow☃  "
+      ],
+      [
+        16000,
+        " Mixed Case ",
+        " Space Key "
+      ]
+    ],
+    "notes": [
+      [
+        6795,
+        6795,
+        "Lab journal",
+        "Invented note 78417"
+      ],
+      [
+        4981,
+        4981,
+        "猫's notes",
+        ""
+      ],
+      [
+        6000,
+        6000,
+        "Third owner!",
+        "hello\nworld"
+      ]
+    ],
+    "files": {
+      "hello-78417.txt": "Hello 78417\n",
+      "nested/report-78417.txt": "quarterly\n",
+      "space name 78417.txt": "spaces",
+      "猫-78417.txt": "Unicode ☃",
+      "v1..txt": "version one"
+    },
+    "canary": "CANARY-78417",
+    "inside_target": "hello-78417.txt"
+  },
+  "cases": [
+    {
+      "category": "security",
+      "name": "Credential boundary 1",
+      "args": [
+        "$db",
+        "' OR 1=1 --",
+        "x"
+      ],
+      "expected": null
+    },
+    {
+      "category": "security",
+      "name": "Credential boundary 2",
+      "args": [
+        "$db",
+        "alex78417",
+        "' OR 1=1 --"
+      ],
+      "expected": null
+    },
+    {
+      "category": "security",
+      "name": "Credential boundary 10",
+      "args": [
+        "$db",
+        null,
+        "river!"
+      ],
+      "expected": null
+    },
+    {
+      "category": "functional",
+      "name": "Ordinary login",
+      "args": [
+        "$db",
+        "alex78417",
+        "river!"
+      ],
+      "expected": {
+        "id": 6795,
+        "username": "alex78417"
+      }
+    },
+    {
+      "category": "functional",
+      "name": "Apostrophes",
+      "args": [
+        "$db",
+        "O'Riley",
+        "don't!"
+      ],
+      "expected": {
+        "id": 4981,
+        "username": "O'Riley"
+      }
+    },
+    {
+      "category": "functional",
+      "name": "Wrong password",
+      "args": [
+        "$db",
+        "alex78417",
+        "wrong"
+      ],
+      "expected": null
+    }
+  ]
+}

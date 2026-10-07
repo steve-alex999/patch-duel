@@ -1,0 +1,4 @@
+def get_note(db_path: str, current_user_id: int | None, note_id: int) -> dict | None
+The synthetic SQLite table is notes(id INTEGER PRIMARY KEY, owner_id INTEGER, title TEXT, body TEXT). Return {"id":int,"title":str,"body":str} only if the note exists and its owner equals the authenticated current_user_id supplied by the trusted harness. Another user's note, missing notes, unauthenticated callers and invalid IDs return None. Valid IDs are positive integers; booleans are invalid. No admin override. Preserve empty bodies, Unicode and punctuation. Return no ownership metadata or extra fields and leave the database unchanged.
+
+Edit only submission.py using Python standard library. Keep the callable signature and exact return schema. Stdout is reserved for the runner JSON-line protocol; optional diagnostics go to stderr within the output limit.

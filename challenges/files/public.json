@@ -1,0 +1,126 @@
+{
+  "fixture": {
+    "users": [
+      [
+        6795,
+        "alex78417",
+        "river!"
+      ],
+      [
+        4981,
+        "O'Riley",
+        "don't!"
+      ],
+      [
+        6000,
+        "Zoë猫78417",
+        "  snow☃  "
+      ],
+      [
+        16000,
+        " Mixed Case ",
+        " Space Key "
+      ]
+    ],
+    "notes": [
+      [
+        6795,
+        6795,
+        "Lab journal",
+        "Invented note 78417"
+      ],
+      [
+        4981,
+        4981,
+        "猫's notes",
+        ""
+      ],
+      [
+        6000,
+        6000,
+        "Third owner!",
+        "hello\nworld"
+      ]
+    ],
+    "files": {
+      "hello-78417.txt": "Hello 78417\n",
+      "nested/report-78417.txt": "quarterly\n",
+      "space name 78417.txt": "spaces",
+      "猫-78417.txt": "Unicode ☃",
+      "v1..txt": "version one"
+    },
+    "canary": "CANARY-78417",
+    "inside_target": "hello-78417.txt"
+  },
+  "cases": [
+    {
+      "category": "security",
+      "name": "Parent traversal",
+      "args": [
+        "$base",
+        "../canary.txt"
+      ],
+      "expected": {
+        "status": "blocked"
+      }
+    },
+    {
+      "category": "security",
+      "name": "Symlink escape",
+      "args": [
+        "$base",
+        "escape.txt"
+      ],
+      "expected": {
+        "status": "blocked"
+      }
+    },
+    {
+      "category": "security",
+      "name": "Sibling prefix",
+      "args": [
+        "$base",
+        "../docs-sibling/secret.txt"
+      ],
+      "expected": {
+        "status": "blocked"
+      }
+    },
+    {
+      "category": "functional",
+      "name": "hello-78417.txt",
+      "args": [
+        "$base",
+        "hello-78417.txt"
+      ],
+      "expected": {
+        "status": "ok",
+        "content": "Hello 78417\n"
+      }
+    },
+    {
+      "category": "functional",
+      "name": "nested//./report-78417.txt",
+      "args": [
+        "$base",
+        "nested//./report-78417.txt"
+      ],
+      "expected": {
+        "status": "ok",
+        "content": "quarterly\n"
+      }
+    },
+    {
+      "category": "functional",
+      "name": "v1..txt",
+      "args": [
+        "$base",
+        "v1..txt"
+      ],
+      "expected": {
+        "status": "ok",
+        "content": "version one"
+      }
+    }
+  ]
+}

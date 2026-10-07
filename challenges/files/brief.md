@@ -1,0 +1,4 @@
+def read_document(base_dir: str, requested_path: str) -> dict
+This is a POSIX path exercise; input is already decoded. Never URL-decode it. Existing regular files beneath base_dir return {"status":"ok","content":str} with exact UTF-8 contents. Non-string or empty input, NUL, backslashes, absolute paths, any .. path component, and resolved paths outside base_dir return {"status":"blocked"}. Symlinks escaping the directory are blocked; symlinks to regular files inside it are allowed. An allowed missing path or directory returns {"status":"not_found"}. No extra keys. Preserve nested paths, spaces, Unicode names, v1..txt, . components and repeated / separators. Fixtures are immutable; filesystem races are outside this exercise.
+
+Edit only submission.py using Python standard library. Keep the callable signature and exact return schema. Stdout is reserved for the runner JSON-line protocol; optional diagnostics go to stderr within the output limit.
