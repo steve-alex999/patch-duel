@@ -69,7 +69,7 @@ See [verification evidence and tested versions](docs/VERIFICATION.md), [architec
 ## Troubleshooting
 
 - **Python 3.12 not found:** run `uv python install 3.12`, then `make setup`. For an older checkout that asserts the default `python3` version, run `git pull --ff-only` first. Run `make doctor` and `make dev` only after setup succeeds; `.venv/bin/python` does not exist until the Python dependencies are installed.
-- **Evaluator unavailable:** start Docker, then rerun `make setup` and `make dev`. Check `make doctor` and worker logs. Practice still requires Docker.
+- **Evaluator unavailable:** start Docker, check `docker info`, then rerun `make setup` and `make dev`. On macOS, install/open Docker Desktop and wait for its engine to start. Setup preserves your selected Docker context and client configuration, so the runner image is built using the same connection as grading. Check `make doctor` and worker logs. Practice still requires Docker.
 - **Worker stale / interrupted job:** restart `make dev`. Leases recover interrupted grading with at most two dispatch attempts; interrupted live generation is marked unavailable and is never regenerated.
 - **Live opponent unavailable:** select an exact installed local model, start Ollama, and restart the app. Practice has no model dependency.
 - **Draft conflict:** reload the round before editing. Another tab may have saved a newer revision. Saving errors mean expiry will use the last successfully saved draft. You can correct an oversized draft or retry a failed save without ending the round.

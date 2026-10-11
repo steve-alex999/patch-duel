@@ -31,14 +31,16 @@ class CandidateFailure(RuntimeError):
 def runtime_ready() -> tuple[bool, str]:
     try:
         result = subprocess.run(
+            ["docker", "info", "--format", "{{.ServerVersion}}"], capture_output=True, timeout=5
+        )
+        if result.returncode:
+            return False, "Docker daemon unavailable. Start Docker and check docker info."
+        result = subprocess.run(
             ["docker", "image", "inspect", IMAGE], capture_output=True, timeout=5
         )
         if result.returncode:
-            return False, "Docker unavailable or runner image missing. Run make setup."
-        result = subprocess.run(
-            ["docker", "info", "--format", "{{.ServerVersion}}"], capture_output=True, timeout=5
-        )
-        return (True, "Ready") if result.returncode == 0 else (False, "Docker daemon unavailable")
+            return False, f"Runner image {IMAGE} missing or unavailable. Run make setup."
+        return True, "Ready"
     except (OSError, subprocess.TimeoutExpired):
         return False, "Docker CLI/daemon unavailable"
 
