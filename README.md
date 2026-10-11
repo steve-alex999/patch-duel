@@ -10,6 +10,8 @@ A local coding game: repair one vulnerable Python function in five minutes, then
 
 Prerequisites: **Python 3.12**, **Node.js 24 LTS**, **uv**, and a running **Docker** daemon with Linux containers. Install these separately. Setup does not install system software, download models, or deploy anything.
 
+If you have uv but need Python 3.12, run `uv python install 3.12` first. Setup selects an installed 3.12 interpreter explicitly, so your default `python3` can remain a different version.
+
 ```sh
 make setup       # frozen Python/Node installs and runner image build
 make doctor      # read-only prerequisite checks
@@ -66,6 +68,7 @@ See [verification evidence and tested versions](docs/VERIFICATION.md), [architec
 
 ## Troubleshooting
 
+- **Python 3.12 not found:** run `uv python install 3.12`, then `make setup`. For an older checkout that asserts the default `python3` version, run `git pull --ff-only` first. Run `make doctor` and `make dev` only after setup succeeds; `.venv/bin/python` does not exist until the Python dependencies are installed.
 - **Evaluator unavailable:** start Docker, then rerun `make setup` and `make dev`. Check `make doctor` and worker logs. Practice still requires Docker.
 - **Worker stale / interrupted job:** restart `make dev`. Leases recover interrupted grading with at most two dispatch attempts; interrupted live generation is marked unavailable and is never regenerated.
 - **Live opponent unavailable:** select an exact installed local model, start Ollama, and restart the app. Practice has no model dependency.
