@@ -2,6 +2,8 @@
 
 **Fix the bug. Keep the app working. See whether you can beat an AI.**
 
+**No Docker? [Try three drills in your browser](https://patch-duel.netlify.app).** They're free with no sign-up, and cover the same three bug types as this game. There's also a paid set with nine more.
+
 A local coding game: repair one vulnerable Python function in five minutes, then compare your patch with an independent opponent. A trusted Docker judge grades both against the same seeded suite. Denying everything blocks attacks but cannot win.
 
 ![Challenge selection](docs/screenshots/selection-1440.png)
